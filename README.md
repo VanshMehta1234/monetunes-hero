@@ -35,7 +35,7 @@ The reference's black/red palette, Inter typography, original copy, split hero, 
 
 Design settings: variance 4/10, motion 4/10, density 3/10. The task is a faithful recreation, rather than a visual redesign. The brand's existing font, colors, geometry, top spacing, copy length, and duplicated header/hero CTA take precedence over generic landing-page defaults.
 
-CSS animations introduce the content in reading order and illustrate royalties moving from collection societies into Monetunes. All automatic motion honors `prefers-reduced-motion`. The marquee can also be paused with its button or by hovering. The logo files have optimized WebP variants; the originals are retained for provenance. `node scripts/optimize-assets.mjs` regenerates the variants.
+CSS animations introduce the content in reading order. Staggered pulses follow the SVG rails toward the Monetunes logo, where the border briefly lights up as they arrive. The pause button stops both the network and the society marquee, and the marquee also pauses on hover. All automatic motion honors `prefers-reduced-motion`. The logo files have optimized WebP variants; the originals are retained for provenance. `node scripts/optimize-assets.mjs` regenerates the variants.
 
 ## Demo boundaries
 

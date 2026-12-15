@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { PauseIcon, PlayIcon } from '@phosphor-icons/react';
 
 const societies = [
@@ -8,17 +7,16 @@ const societies = [
   ['AKM', 'AKM.webp'], ['ALBAUTOR', 'ALBAUTOR.webp'], ['AMAR', 'amar_2.webp'],
 ];
 
-export function SocietyStrip() {
-  const [paused, setPaused] = useState(false);
+export function SocietyStrip({ paused, onToggleMotion }: { paused: boolean; onToggleMotion: () => void }) {
   return (
     <section aria-labelledby="societies-heading" className="border-t border-white/[0.06] pt-6 pb-20 md:pt-7">
       <div className="flex items-center justify-between gap-4">
         <h2 id="societies-heading" className="text-[10px] leading-normal font-semibold tracking-[0.18em] text-muted sm:text-[11px]">WE RECONCILE ACROSS 200+ SOCIETIES</h2>
-        <button type="button" aria-label={paused ? 'Play society logo animation' : 'Pause society logo animation'} aria-pressed={paused} onClick={() => setPaused(!paused)} className="motion-toggle -my-3 flex size-9 shrink-0 items-center justify-center rounded-sm text-muted transition-colors hover:text-primary">
+        <button type="button" aria-label={paused ? 'Resume hero animations' : 'Pause hero animations'} onClick={onToggleMotion} className="motion-toggle -my-3 flex size-9 shrink-0 items-center justify-center rounded-sm text-muted transition-colors hover:text-primary">
           {paused ? <PlayIcon size={13} weight="fill" /> : <PauseIcon size={13} weight="fill" />}
         </button>
       </div>
-      <div className="society-viewport mt-6 overflow-hidden" data-paused={paused}>
+      <div className="society-viewport mt-6 overflow-hidden">
         <div className="society-track flex w-max">
           {[0, 1].map(copy => (
             <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0 items-center">

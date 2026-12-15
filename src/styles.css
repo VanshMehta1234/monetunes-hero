@@ -43,7 +43,9 @@ button { cursor: pointer; }
 
 .society-viewport { mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
 .society-track { transform: translateX(0); }
-.society-viewport[data-paused='true'] .society-track,
+.royalty-pulse, .royalty-hub-halo { opacity: 0; }
+.royalty-hub-halo { transform-box: fill-box; transform-origin: center; }
+[data-motion-paused='true'] :is(.society-track, .royalty-pulse, .royalty-hub-halo),
 .society-viewport:hover .society-track { animation-play-state: paused; }
 
 .handoff-dialog { position: fixed; inset: 0; margin: auto; max-height: calc(100dvh - 48px); width: min(480px, calc(100% - 40px)); overflow-y: auto; border: 1px solid var(--color-edge); border-radius: 12px; color: var(--color-primary); background: var(--color-surface); }
@@ -55,17 +57,29 @@ button { cursor: pointer; }
   .hero-enter-form { animation-delay: 140ms; }
   .hero-enter-network { animation-delay: 200ms; }
   .society-track { animation: society-marquee 55s linear infinite; }
-  .royalty-particle { opacity: 0; animation: royalty-flow 4.6s ease-in-out infinite; animation-delay: var(--flow-delay); }
+  .royalty-pulse { animation: royalty-flow 4800ms linear var(--pulse-delay) infinite; }
+  /* Six rails arrive at 800ms intervals. The first visible arrival is 544ms into the loop. */
+  .royalty-hub-halo { animation: royalty-arrival 800ms ease-out 544ms infinite; }
   .mobile-menu { animation: menu-enter 180ms ease-out both; }
   .handoff-dialog[open] { animation: menu-enter 180ms ease-out both; }
 }
 @keyframes hero-enter { from { opacity: 0.5; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes society-marquee { to { transform: translateX(-50%); } }
-@keyframes royalty-flow { 0%, 12% { opacity: 0; transform: translate(0, 0); } 25% { opacity: 0.9; } 72% { opacity: 0.9; } 85%, 100% { opacity: 0; transform: translate(var(--flow-x), var(--flow-y)); } }
+@keyframes royalty-flow {
+  0% { opacity: 0; transform: translateX(0); }
+  6%, 28% { opacity: 1; }
+  28% { transform: translateX(var(--rail-length)); }
+  38%, 100% { opacity: 0; transform: translateX(calc(var(--rail-length) + 36px)); }
+}
+@keyframes royalty-arrival {
+  0% { opacity: 0; transform: scale(1); }
+  12% { opacity: .65; }
+  65%, 100% { opacity: 0; transform: scale(1.07); }
+}
 @keyframes menu-enter { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .royalty-particle { display: none; }
+  .royalty-pulse, .royalty-hub-halo { display: none; }
   .motion-toggle { display: none; }
   .society-viewport { overflow-x: auto; mask-image: none; }
   .society-track ul[aria-hidden='true'] { display: none; }

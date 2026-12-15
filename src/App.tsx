@@ -7,6 +7,7 @@ import { SocietyStrip } from './components/SocietyStrip';
 export function App() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [artist, setArtist] = useState<string | null>(null);
+  const [motionPaused, setMotionPaused] = useState(false);
 
   function openDialog(artistName: string | null = null) {
     setArtist(artistName);
@@ -18,10 +19,10 @@ export function App() {
       <a href="#main" className="skip-link">Skip to content</a>
       <Header onBookDemo={() => openDialog()} />
       <main id="main" tabIndex={-1} className="outline-none">
-        <section aria-labelledby="hero-heading" className="min-h-[100dvh] bg-canvas">
+        <section aria-labelledby="hero-heading" className="min-h-[100dvh] bg-canvas" data-motion-paused={motionPaused}>
           <div className="mx-auto max-w-7xl px-6">
             <Hero onSearch={openDialog} onBookDemo={() => openDialog()} />
-            <SocietyStrip />
+            <SocietyStrip paused={motionPaused} onToggleMotion={() => setMotionPaused(paused => !paused)} />
           </div>
         </section>
       </main>

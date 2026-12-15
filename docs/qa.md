@@ -13,13 +13,13 @@ Live preview: https://monetunes-hero-vansh.vercel.app/
 - Empty and whitespace-only search input produce an accessible validation message.
 - Nonempty input opens the preview handoff dialog and displays the entered artist safely as text.
 - Search and demo dialogs expose accessible names; close button and Escape work.
-- Society animation pause control changes to play and updates its pressed state.
-- Reduced-motion CSS reviewed: automatic animations and transitions disabled, particles hidden, logo strip switches to a static horizontally scrollable list. OS preference emulation was not exercised manually.
+- The hero animation control pauses and resumes both the royalty network and the logo strip.
+- Reduced-motion CSS disables automatic movement, hides the animated overlays, and switches the logo strip to a static horizontally scrollable list. OS preference emulation was not exercised manually.
 - Final optimized production deployment verified in the browser.
 
 ## Lighthouse mobile audit
 
-One automated run against the deployed build using Lighthouse's default mobile throttling:
+One automated run against the initial deployed build using Lighthouse's default mobile throttling:
 
 | Category / metric | Result |
 | --- | --- |

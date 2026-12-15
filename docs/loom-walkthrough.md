@@ -18,7 +18,7 @@ Open `src/components/Hero.tsx`, then briefly show the other component filenames.
 
 Show the hero animation styles and the reduced-motion block in `src/styles.css`.
 
-"CSS gives the copy a short staggered entrance. In the network, small red particles illustrate royalties flowing toward Monetunes, and the society strip moves slowly. Users can pause the strip, and reduced-motion preferences disable automatic movement. The menu supports keyboard navigation and Escape, and the native dialog provides focus containment and restores focus when closed."
+"CSS gives the copy a short staggered entrance. Red pulses follow the SVG lines toward Monetunes, and the border lights up as they arrive. The pause button stops the network and society strip together. Reduced-motion preferences disable automatic movement. The menu supports keyboard navigation and Escape, and the native dialog restores focus when closed."
 
 ## 1:50-2:20: explain the SEO approach
 
