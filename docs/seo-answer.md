@@ -1,0 +1,3 @@
+# SEO answer
+
+I’d keep the existing React/Vite app and define route-specific titles, descriptions, canonical URLs, and Open Graph/Twitter tags in a shared metadata map, with content-page values coming from Contentful. I’d prerender the public routes during the build so crawlers and social scrapers receive those tags in the initial HTML, while React hydrates the same pages for client-side navigation. Contentful publish webhooks would trigger rebuilds, and the deployment would serve each generated route correctly through CloudFront, with suitable redirects, cache invalidation, and a sitemap. I’d verify the raw HTML and social previews for direct requests to several URLs, since changing tags only after JavaScript runs does not reliably fix link previews.

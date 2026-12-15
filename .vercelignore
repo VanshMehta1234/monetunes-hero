@@ -1,0 +1,8 @@
+node_modules
+dist
+.git
+qa-reports
+docs
+scripts
+*.tsbuildinfo
+public/brand/*.png
